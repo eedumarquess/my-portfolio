@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { type Locale } from "@/lib/site-content";
 
-const PROJECTS_DIR = path.join(process.cwd(), "novos-projetos");
+const PROJECTS_DIR = path.join(process.cwd(), "content", "projects");
 
 export type ProjectLinkKind = "demo" | "repository" | "article" | "external";
 

@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import { type Locale } from "@/lib/site-content";
 
-const POSTS_DIR = path.join(process.cwd(), "novos-posts");
+const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
 export type PostType = "article" | "note";
 
