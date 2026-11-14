@@ -28,8 +28,9 @@ npm start
 - `src/components/Header.tsx`: navegacao principal com seletor de idioma.
 - `src/components/HomeLinks.tsx`: badges com GitHub, LinkedIn, email e curriculo localizados.
 - `src/lib/site-content.ts`: dicionario PT/EN, rotas localizadas e links globais.
-- `content/posts/`: posts em Markdown.
-- `content/projects/`: projetos em Markdown.
+- `content/posts/<pt|en>/`: posts em Markdown, um diretório por idioma. Os `.md` soltos em `content/posts/` são legado e não são publicados.
+- `content/projects/<pt|en>/`: projetos em Markdown, um diretório por idioma.
+- `src/lib/detail-routes.tsx`: gera as rotas de detalhe (post e projeto) por idioma; cada `page.tsx` só reexporta.
 - `public/`: assets publicos, incluindo curriculo PT-BR e resume EN.
 - `docs/`: documentacao de implementacao e validacao.
 
@@ -46,7 +47,7 @@ npm start
 
 ### Novo post
 
-Crie um arquivo `.md` em `content/posts/` com:
+Crie um arquivo `.md` em `content/posts/pt/` (e o equivalente em `content/posts/en/`) com:
 
 ```yaml
 ---
@@ -60,7 +61,7 @@ summary: "Resumo em uma ou duas linhas."
 
 ### Novo projeto
 
-Crie um arquivo `.md` em `content/projects/` com:
+Crie um arquivo `.md` em `content/projects/pt/` (e o equivalente em `content/projects/en/`) com:
 
 ```yaml
 ---
