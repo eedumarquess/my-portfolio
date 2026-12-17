@@ -1,86 +1,48 @@
-# Portfolio - Editorial Tech
+# Portfolio
 
-Portfolio pessoal com foco editorial-tech para posicionamento de backend, automacao, integracoes e IA aplicada. O projeto usa Next.js com export estatico, home bilingue (PT/EN), blog em Markdown e vitrine de projetos.
+Portfolio pessoal: uma página com apresentação curta, links e lista de projetos, mais uma página por projeto. PT-BR e EN. Next.js com export estático, publicado no GitHub Pages (deploy automático a cada push na `main`).
 
 ## Como rodar
 
 ```bash
 npm install
-npm run dev
-```
-
-Aplicacao local: `http://localhost:3000`.
-
-## Scripts
-
-```bash
-npm run dev
+npm run dev     # http://localhost:3000
 npm run lint
 npm run test
-npm run build
-npm start
+npm run build   # gera out/
 ```
 
-## Estrutura principal
+## Estrutura
 
-- `src/app/`: rotas PT-BR e rotas espelhadas em `src/app/en`.
-- `src/components/HomePageView.tsx`: home principal com hero, metricas, stacks, Foco Agora e CTAs.
-- `src/components/Header.tsx`: navegacao principal com seletor de idioma.
-- `src/components/HomeLinks.tsx`: badges com GitHub, LinkedIn, email e curriculo localizados.
-- `src/lib/site-content.ts`: dicionario PT/EN, rotas localizadas e links globais.
-- `content/posts/<pt|en>/`: posts em Markdown, um diretório por idioma. Os `.md` soltos em `content/posts/` são legado e não são publicados.
-- `content/projects/<pt|en>/`: projetos em Markdown, um diretório por idioma.
-- `src/lib/detail-routes.tsx`: gera as rotas de detalhe (post e projeto) por idioma; cada `page.tsx` só reexporta.
-- `public/`: assets publicos, incluindo curriculo PT-BR e resume EN.
-- `docs/`: documentacao de implementacao e validacao.
+- `src/components/HomePageView.tsx`: a home (foto, nome, bio, links e lista de projetos).
+- `src/components/pages/ProjectDetailPage.tsx`: página de um projeto.
+- `src/components/Header.tsx`: nome e seletor PT/EN (mantém a página equivalente ao trocar de idioma).
+- `src/lib/site-content.ts`: textos PT/EN, links e rotas.
+- `src/lib/detail-routes.tsx`: gera as rotas de projeto por idioma; cada `page.tsx` só reexporta.
+- `content/projects/<pt|en>/`: um `.md` por projeto e idioma, ordenados pelo nome do arquivo.
+- `public/`: currículo PT-BR e resume EN.
 
-## Internacionalizacao
+Rotas: PT usa `/` e `/projetos/<slug>`; EN usa `/en` e `/en/projects/<slug>`.
 
-- PT-BR usa `/`, `/blog` e `/projetos`.
-- EN usa `/en`, `/en/blog` e `/en/projects`.
-- O seletor de idioma preserva a rota equivalente da pagina atual.
-- O link de curriculo acompanha o idioma ativo:
-  - PT: `/curriculo-eduardo-marques-pt-br.pdf`
-  - EN: `/resume-eduardo-marques-en.pdf`
+## Novo projeto
 
-## Conteudo
-
-### Novo post
-
-Crie um arquivo `.md` em `content/posts/pt/` (e o equivalente em `content/posts/en/`) com:
+Crie `content/projects/pt/NN-project-<slug>.md` e o equivalente em `content/projects/en/`, com o mesmo `slug`:
 
 ```yaml
 ---
-title: "Titulo do post"
-date: "2025-02-20"
-type: article
-tags: ["tag1", "tag2"]
-summary: "Resumo em uma ou duas linhas."
----
-```
-
-### Novo projeto
-
-Crie um arquivo `.md` em `content/projects/pt/` (e o equivalente em `content/projects/en/`) com:
-
-```yaml
----
+slug: "meu-projeto"
 title: "Nome do projeto"
-summary: "Resumo curto do caso"
-coverImage: "/imagem-opcional.png"
+summary: "Uma ou duas frases; aparece na home."
+context: "Contexto"
+challenge: "Problema"
+role: "O que você fez"
+outcome: "Resultado"
+stack: ["NestJS", "TypeScript"]
+links:
+  - kind: repository   # repository | demo | article | external
+    label: "Repositório do projeto"
+    href: "https://github.com/..."
 ---
+
+Texto do projeto em Markdown.
 ```
-
-## Qualidade
-
-Os checks esperados antes de deploy sao:
-
-1. `npm run lint`
-2. `npm run test`
-3. `npm run build`
-
-## Documentacao
-
-- `docs/README.md`
-- `docs/todo-implementation.md`
-- `docs/testing-and-validation.md`
